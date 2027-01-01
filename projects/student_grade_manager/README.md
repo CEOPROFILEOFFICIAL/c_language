@@ -106,9 +106,7 @@ make test    # from the repository root
 ```
 
 This compiles all 15 lessons plus this project, runs every lesson, runs the
-27 grade-manager tests, and checks the demo report. The same checks run
-automatically on GitHub (Actions) for every push — see the CI badge/workflow
-in `.github/workflows/ci.yml`.
+27 grade-manager tests, and checks the demo report.
 
 ## 🎯 Concepts practised
 
@@ -122,7 +120,7 @@ in `.github/workflows/ci.yml`.
 | Sorting with `qsort` | best-first class report |
 | Input validation | marks 0–100, safe names, whole-line input |
 | Multi-file programs | header + library + main + tests |
-| Automatic testing & CI | `test_grade_manager.c`, `make test`, GitHub Actions |
+| Automatic testing | `test_grade_manager.c`, `make test` |
 
 ## 🔭 Ideas to extend it
 
