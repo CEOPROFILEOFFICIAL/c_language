@@ -90,3 +90,16 @@ Follow the files in order — each concept builds on the previous one:
 ---
 
 ⭐ If this repository helped you learn C, consider giving it a star!
+
+---
+
+## 📘 New: C++ Complete Guide (handwritten-notes style)
+
+A complete, original **C++ guide** now lives in [`cpp-guide/`](cpp-guide/README.md):
+handwritten-style notes, **36 runnable examples** covering basics → OOP → STL →
+file handling → exceptions → memory → interview topics, practice exercises with
+solutions, and a live notes website.
+
+- 🌐 **Live notes:** https://cpp-complete-guide-notes.vercel.app
+- 📂 **Guide:** [cpp-guide/README.md](cpp-guide/README.md)
+- ✅ Every example compiles and runs: `bash cpp-guide/run_all.sh` (42/42 passed)

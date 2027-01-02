@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C++ Complete Guide — Handwritten Notes</title>
+<meta name="description" content="A complete, beginner-friendly C++ guide in handwritten-notes style: 19 chapters, runnable examples for every concept, practice exercises with solutions.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="hero">
+  <p class="hero-kicker">✎ handwritten notes · easy language · runnable code</p>
+  <h1>C++ Complete Guide</h1>
+  <p class="hero-sub">From your first <code>Hello, C++!</code> to OOP, STL, smart pointers and interview prep — every concept explained simply, with code you can compile and run.</p>
+  <p class="hero-actions">
+    <a class="btn btn-primary" href="https://github.com/CEOPROFILEOFFICIAL/c_language/tree/main/cpp-guide">View the guide on GitHub</a>
+    <a class="btn" href="https://github.com/CEOPROFILEOFFICIAL/c_language/tree/main/cpp-guide/exercises">Practice exercises</a>
+  </p>
+</header>
+
+<div class="toolbar" role="search">
+  <button id="search-toggle" class="search-toggle" type="button" aria-expanded="false" aria-controls="search-box" aria-label="Search chapters">
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><line x1="15.5" y1="15.5" x2="21" y2="21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+  </button>
+  <label class="visually-hidden" for="search-box">Search chapters</label>
+  <input id="search-box" type="search" placeholder="Search chapters… (e.g. pointers, STL, loops)" autocomplete="off">
+  <span id="search-count" class="search-count" aria-live="polite"></span>
+  <span class="toolbar-spacer"></span>
+  <button id="expand-all" class="tool-btn" type="button">Expand all</button>
+  <button id="collapse-all" class="tool-btn" type="button">Collapse all</button>
+</div>
+
+<main class="paper">
+      <section class="chapter" style="--i:0" data-title="basics — hello &amp; input/output">
+        <h2 class="chapter-head">
+          <button class="chapter-toggle" type="button" aria-expanded="true" aria-controls="panel-01" id="btn-01">
+            <span class="chapter-num">01</span>
+            <span class="chapter-title">Basics — Hello &amp; Input/Output</span>
+            <span class="chevron" aria-hidden="true"></span>
+          </button>
+        </h2>
+        <div class="chapter-panel" id="panel-01" role="region" aria-labelledby="btn-01">
+          <p class="summary">Every program starts at main(). Print with std::cout, read with std::cin.</p>
+          <ul class="key-points">
+            <li>#include borrows ready-made tools from a library</li>
+            <li>std:: means &#x27;from the standard library&#x27;</li>
+            <li>Every statement ends with a semicolon ;</li>
+            <li>return 0 means the program finished successfully</li>
+          </ul>
+          <div class="code-wrap"><pre><code>#include &lt;iostream&gt;
+
+int main() {
+    std::cout &lt;&lt; &quot;Hello, C++!\n&quot;;
+    return 0;
+}</code></pre></div>
+          <p class="example-link"><a href="https://github.com/CEOPROFILEOFFICIAL/c_language/tree/main/cpp-guide/examples/01-basics">▶ Runnable examples for this chapter on GitHub</a></p>
+        </div>
+      </section>
+      <section class="chapter" style="--i:1" data-title="variables &amp; data types">
+        <h2 class="chapter-head">
+          <button class="chapter-toggle" type="button" aria-expanded="true" aria-controls="panel-02" id="btn-02">
+            <span class="chapter-num">02</span>
+            <span class="chapter-title">Variables &amp; Data Types</span>
+            <span class="chevron" aria-hidden="true"></span>
+          </button>
+        </h2>
+        <div class="chapter-panel" id="panel-02" role="region" aria-labelledby="btn-02">
+          <p class="summary">A variable is a named box in memory. The type says what fits inside.</p>
+          <ul class="key-points">
+            <li>int = whole numbers, double = decimals, char = one character</li>
+            <li>bool is true/false; std::string holds text</li>
+            <li>const locks a value forever; auto lets the compiler guess the type</li>
+            <li>7 / 2 is 3 (integer division) — cast to double for 3.5</li>
+          </ul>
+          <div class="code-wrap"><pre><code>int marks = 92;
+double percentage = 92.5;
+char grade = &#x27;A&#x27;;
+const double PI = 3.14159;</code></pre></div>
+          <p class="example-link"><a href="https://github.com/CEOPROFILEOFFICIAL/c_language/tree/main/cpp-guide/examples/02-variables">▶ Runnable examples for this chapter on GitHub</a></p>
+        </div>
+      </section>
+      <section class="chapter" style="--i:2" data-title="operators">
+        <h2 class="chapter-head">
+          <button class="chapter-toggle" type="button" aria-expanded="true" aria-controls="panel-03" id="btn-03">
+            <span class="chapter-num">03</span>
+            <span class="chapter-title">Operators</span>
+            <span class="chevron" aria-hidden="true"></span>
+          </button>
+        </h2>
+        <div class="chapter-panel" id="panel-03" role="region" aria-labelledby="btn-03">
+          <p class="summary">Operators calculate, compare and combine conditions.</p>
+          <ul class="key-points">
+            <li>% gives the remainder: 10 % 3 is 1 — perfect for even/odd checks</li>
+            <li>== compares, = assigns. Mixing them up is a classic bug</li>
+            <li>&amp;&amp; is AND, || is OR, ! is NOT</li>
+            <li>x += 5 means x = x + 5; ++x changes first, x++ uses the old value first</li>
+          </ul>
+          <div class="code-wrap"><pre><code>int a = 10, b = 3;
+std::cout &lt;&lt; a % b;        // 1
+bool ok = (a &gt; b) &amp;&amp; true; // true</code></pre></div>
+          <p class="example-link"><a href="https://github.com/CEOPROFILEOFFICIAL/c_language/tree/main/cpp-guide/examples/03-operators">▶ Runnable examples for this chapter on GitHub</a></p>
+        </div>
+      </section>
+      <section class="chapter" style="--i:3" data-title="conditionals — if, switch, ternary">
+        <h2 class="chapter-head">
+          <button class="chapter-toggle" type="button" aria-expanded="true" aria-controls="panel-04" id="btn-04">
+            <span class="chapter-num">04</span>
+            <span class="chapter-title">Conditionals — if, switch, ternary</span>
+            <span class="chevron" aria-hidden="true"></span>
+          </button>
+        </h2>
+        <div class="chapter-panel" id="panel-04" role="region" aria-labelledby="btn-04">
+          <p class="summary">Choose a path based on a condition.</p>
+          <ul class="key-points">
+            <li>if / else if / else: first true condition wins</li>
+            <li>switch suits one value vs fixed choices — never forget break;</li>
+            <li>Ternary is a mini if-else: cond ? valueIfTrue : valueIfFalse</li>
+          </ul>
+          <div class="code-wrap"><pre><code>if (marks &gt;= 90)      grade = &quot;A&quot;;
+else if (marks &gt;= 80) grade = &quot;B&quot;;
+else                  grade = &quot;F&quot;;</code></pre></div>
+          <p class="example-link"><a href="https://github.com/CEOPROFILEOFFICIAL/c_language/tree/main/cpp-guide/examples/04-conditionals">▶ Runnable examples for this chapter on GitHub</a></p>
+        </div>
+      </section>
+      <section class="chapter" style="--i:4" data-title="loops">
+        <h2 class="chapter-head">
+          <button class="chapter-toggle" type="button" aria-expanded="true" aria-controls="panel-05" id="btn-05">
+            <span class="chapter-num">05</span>
+            <span class="chapter-title">Loops</span>
+            <span class="chevron" aria-hidden="true"></span>
+          </button>
+        </h2>
+        <div class="chapter-panel" id="panel-05" role="region" aria-labelledby="btn-05">
+          <p class="summary">Repeat work without copying code.</p>
+          <ul class="key-points">
+            <li>for = known count, while = until condition fails, do-while = at least once</li>
+            <li>Range-for visits every item: for (int s : scores)</li>
+            <li>break leaves the loop, continue skips one round</li>
+            <li>Nested loops make grids and tables</li>
+          </ul>
+          <div class="code-wrap"><pre><code>for (int i = 1; i &lt;= 5; ++i) {
+    std::cout &lt;&lt; i &lt;&lt; &quot; &quot;;
+}</code></pre></div>
+          <p class="example-link"><a href="https://github.com/CEOPROFILEOFFICIAL/c_language/tree/main/cpp-guide/examples/05-loops">▶ Runnable examples for this chapter on GitHub</a></p>
+        </div>
+      </section>
+      <section class="chapter" style="--i:5" data-title="functions">
+        <h2 class="chapter-head">
+          <button class="chapter-toggle" type="button" aria-expanded="true" aria-controls="panel-06" id="btn-06">
+            <span class="chapter-num">06</span>
+            <span class="chapter-title">Functions</span>
+            <span class="chevron" aria-hidden="true"></span>
+          </button>
+        </h2>
+        <div class="chapter-panel" id="panel-06" role="region" aria-labelledby="btn-06">
+          <p class="summary">Reusable blocks of code with a name, inputs and an output.</p>
+          <ul class="key-points">
+            <li>Parameters are the blanks; arguments are the values you pass</li>
+            <li>Overloading: same name, different parameters</li>
+            <li>Default arguments let callers skip a value</li>
+            <li>Recursion = function calling itself; needs a base case to stop</li>
+          </ul>
+          <div class="code-wrap"><pre><code>int add(int a, int b) { return a + b; }
+int total = add(4, 5);  // 9</code></pre></div>
+          <p class="example-link"><a href="https://github.com/CEOPROFILEOFFICIAL/c_language/tree/main/cpp-guide/examples/06-functions">▶ Runnable examples for this chapter on GitHub</a></p>
+        </div>
+      </section>
+      <section class="chapter" style="--i:6" data-title="arrays">
+        <h2 class="chapter-head">
+          <button class="chapter-toggle" type="button" aria-expanded="true" aria-controls="panel-07" id="btn-07">
+            <span class="chapter-num">07</span>
+            <span class="chapter-title">Arrays</span>
+            <span class="chevron" aria-hidden="true"></span>
+          </button>
+        </h2>
+        <div class="chapter-panel" id="panel-07" role="region" aria-labelledby="btn-07">
+          <p class="summary">Many values of one type, side by side in memory.</p>
+          <ul class="key-points">
+            <li>Indexes start at 0 and end at size - 1</li>
+            <li>Fixed size — std::vector grows when you need flexibility</li>
+            <li>2D arrays are grids: grid[row][col]</li>
+          </ul>
+          <div class="code-wrap"><pre><code>int marks[5] = {78, 85, 92, 66, 88};
+std::cout &lt;&lt; marks[0];  // 78</code></pre></div>
+          <p class="example-link"><a href="https://github.com/CEOPROFILEOFFICIAL/c_language/tree/main/cpp-guide/examples/07-arrays">▶ Runnable examples for this chapter on GitHub</a></p>
+        </div>
+      </section>
+      <section class="chapter" style="--i:7" data-title="strings">
+        <h2 class="chapter-head">
+          <button class="chapter-toggle" type="button" aria-expanded="true" aria-controls="panel-08" id="btn-08">
+            <span class="chapter-num">08</span>
+            <span class="chapter-title">Strings</span>
+            <span class="chevron" aria-hidden="true"></span>
+          </button>
+        </h2>
+        <div class="chapter-panel" id="panel-08" role="region" aria-labelledby="btn-08">
+          <p class="summary">std::string makes text easy and safe.</p>
+          <ul class="key-points">
+            <li>+ joins strings; .size() gives length; [0] is the first letter</li>
+            <li>.substr(pos, len) cuts a piece; .find(text) searches</li>
+            <li>== compares contents properly for std::string</li>
+          </ul>
+          <div class="code-wrap"><pre><code>std::string name = &quot;Ahmad&quot;;
+std::cout &lt;&lt; name.size();        // 5
+std::cout &lt;&lt; name.substr(0, 2);  // Ah</code></pre></div>
+          <p class="example-link"><a href="https://github.com/CEOPROFILEOFFICIAL/c_language/tree/main/cpp-guide/examples/08-strings">▶ Runnable examples for this chapter on GitHub</a></p>
+        </div>
+      </section>
+      <section class="chapter" style="--i:8" data-title="pointers">
+        <h2 class="chapter-head">
+          <button class="chapter-toggle" type="button" aria-expanded="true" aria-controls="panel-09" id="btn-09">
+            <span class="chapter-num">09</span>
+            <span class="chapter-title">Pointers</span>
+            <span class="chevron" aria-hidden="true"></span>
+          </button>
+        </h2>
+        <div class="chapter-panel" id="panel-09" role="region" aria-labelledby="btn-09">
+          <p class="summary">A pointer stores a memory address — like a house number.</p>
+          <ul class="key-points">
+            <li>&amp;score = address of score; *ptr = value at that address</li>
+            <li>nullptr points to nothing — always initialise pointers</li>
+            <li>ptr + 1 moves to the next element, not 1 byte</li>
+          </ul>
+          <div class="code-wrap"><pre><code>int score = 95;
+int* ptr = &amp;score;
+*ptr = 100;  // score is now 100</code></pre></div>
+          <p class="example-link"><a href="https://github.com/CEOPROFILEOFFICIAL/c_language/tree/main/cpp-guide/examples/09-pointers">▶ Runnable examples for this chapter on GitHub</a></p>
+        </div>
+      </section>
+      <section class="chapter" style="--i:9" data-title="references">
+        <h2 class="chapter-head">
+          <button class="chapter-toggle" type="button" aria-expanded="true" aria-controls="panel-10" id="btn-10">
+            <span class="chapter-num">10</span>
+            <span class="chapter-title">References</span>
+            <span class="chevron" aria-hidden="true"></span>
+          </button>
+        </h2>
+        <div class="chapter-panel" id="panel-10" role="region" aria-labelledby="btn-10">
+          <p class="summary">A reference is another name (alias) for an existing variable.</p>
+          <ul class="key-points">
+            <li>Changes through a reference change the original</li>
+            <li>const std::string&amp; reads big data without copying it</li>
+            <li>Prefer references; pointers when &#x27;nothing&#x27; is a valid answer</li>
+          </ul>
+          <div class="code-wrap"><pre><code>int score = 80;
+int&amp; ref = score;
+ref = 85;  // score is now 85</code></pre></div>
+          <p class="example-link"><a href="https://github.com/CEOPROFILEOFFICIAL/c_language/tree/main/cpp-guide/examples/10-references">▶ Runnable examples for this chapter on GitHub</a></p>
+        </div>
+      </section>
+      <section class="chapter" style="--i:10" data-title="structures &amp; enums">
+        <h2 class="chapter-head">
+          <button class="chapter-toggle" type="button" aria-expanded="true" aria-controls="panel-11" id="btn-11">
+            <span class="chapter-num">11</span>
+            <span class="chapter-title">Structures &amp; Enums</span>
+            <span class="chevron" aria-hidden="true"></span>
+          </button>
+        </h2>
+        <div class="chapter-panel" id="panel-11" role="region" aria-labelledby="btn-11">
+          <p class="summary">Group related data into one type; name your fixed choices.</p>
+          <ul class="key-points">
+            <li>struct fields are accessed with the dot: s.cgpa</li>
+            <li>enum class Grade { A, B, C, F } beats magic numbers</li>
+            <li>struct members are public by default; class members are private</li>
+          </ul>
+          <div class="code-wrap"><pre><code>struct Student {
+    std::string name;
+    double cgpa;
+};
+Student s{&quot;Ahmad&quot;, 3.89};</code></pre></div>
+          <p class="example-link"><a href="https://github.com/CEOPROFILEOFFICIAL/c_language/tree/main/cpp-guide/examples/11-structures">▶ Runnable examples for this chapter on GitHub</a></p>
+        </div>
+      </section>
+      <section class="chapter" style="--i:11" data-title="oop — classes &amp; the four pillars">
+        <h2 class="chapter-head">
+          <button class="chapter-toggle" type="button" aria-expanded="true" aria-controls="panel-12" id="btn-12">
+            <span class="chapter-num">12</span>
+            <span class="chapter-title">OOP — Classes &amp; the Four Pillars</span>
+            <span class="chevron" aria-hidden="true"></span>
+          </button>
+        </h2>
+        <div class="chapter-panel" id="panel-12" role="region" aria-labelledby="btn-12">
+          <p class="summary">Bundle data + behaviour. Encapsulation, inheritance, polymorphism, abstraction.</p>
+          <ul class="key-points">
+            <li>Class = blueprint, object = real thing built from it</li>
+            <li>Constructor runs at creation, destructor (~) at destruction</li>
+            <li>Encapsulation: private data + safe public methods</li>
+            <li>Inheritance: Student is-a Person and reuses its code</li>
+            <li>Polymorphism: virtual + override = child version runs</li>
+            <li>Abstraction: show what, hide how (pure virtual = 0)</li>
+          </ul>
+          <div class="code-wrap"><pre><code>class Shape {
+public:
+    virtual double area() const = 0;
+    virtual ~Shape() = default;
+};</code></pre></div>
+          <p class="example-link"><a href="https://github.com/CEOPROFILEOFFICIAL/c_language/tree/main/cpp-guide/examples/12-oop">▶ Runnable examples for this chapter on GitHub</a></p>
+        </div>
+      </section>
+      <section class="chapter" style="--i:12" data-title="operator overloading">
+        <h2 class="chapter-head">
+          <button class="chapter-toggle" type="button" aria-expanded="true" aria-controls="panel-13" id="btn-13">
+            <span class="chapter-num">13</span>
+            <span class="chapter-title">Operator Overloading</span>
+            <span class="chevron" aria-hidden="true"></span>
+          </button>
+        </h2>
+        <div class="chapter-panel" id="panel-13" role="region" aria-labelledby="btn-13">
+          <p class="summary">Teach +, == and &lt;&lt; to work with your own classes.</p>
+          <ul class="key-points">
+            <li>Only overload when the meaning is obvious</li>
+            <li>friend operator&lt;&lt; makes std::cout &lt;&lt; obj work</li>
+            <li>Take the other operand as const&amp; and mark the method const</li>
+          </ul>
+          <div class="code-wrap"><pre><code>Complex sum = a + b;      // your operator+
+std::cout &lt;&lt; sum;         // your operator&lt;&lt;</code></pre></div>
+          <p class="example-link"><a href="https://github.com/CEOPROFILEOFFICIAL/c_language/tree/main/cpp-guide/examples/13-operator-overloading">▶ Runnable examples for this chapter on GitHub</a></p>
+        </div>
+      </section>
+      <section class="chapter" style="--i:13" data-title="templates">
+        <h2 class="chapter-head">
+          <button class="chapter-toggle" type="button" aria-expanded="true" aria-controls="panel-14" id="btn-14">
+            <span class="chapter-num">14</span>
+            <span class="chapter-title">Templates</span>
+            <span class="chevron" aria-hidden="true"></span>
+          </button>
+        </h2>
+        <div class="chapter-panel" id="panel-14" role="region" aria-labelledby="btn-14">
+          <p class="summary">Write code once, use it for many types.</p>
+          <ul class="key-points">
+            <li>T is a placeholder; the compiler builds a version per type</li>
+            <li>The whole STL is templates: std::vector&lt;int&gt;, std::map&lt;...&gt;</li>
+            <li>Zero runtime cost — all decided at compile time</li>
+          </ul>
+          <div class="code-wrap"><pre><code>template &lt;typename T&gt;
+T maximum(T a, T b) {
+    return (a &gt; b) ? a : b;
+}</code></pre></div>
+          <p class="example-link"><a href="https://github.com/CEOPROFILEOFFICIAL/c_language/tree/main/cpp-guide/examples/14-templates">▶ Runnable examples for this chapter on GitHub</a></p>
+        </div>
+      </section>
+      <section class="chapter" style="--i:14" data-title="stl — containers, algorithms, lambdas">
+        <h2 class="chapter-head">
+          <button class="chapter-toggle" type="button" aria-expanded="true" aria-controls="panel-15" id="btn-15">
+            <span class="chapter-num">15</span>
+            <span class="chapter-title">STL — Containers, Algorithms, Lambdas</span>
+            <span class="chevron" aria-hidden="true"></span>
+          </button>
+        </h2>
+        <div class="chapter-panel" id="panel-15" role="region" aria-labelledby="btn-15">
+          <p class="summary">Ready-made containers and algorithms so you never reinvent sorting.</p>
+          <ul class="key-points">
+            <li>vector = growing array (default choice)</li>
+            <li>map = key to value dictionary; set = unique sorted values</li>
+            <li>stack = LIFO pile; queue = FIFO line</li>
+            <li>Lambdas are small unnamed functions: [](int n){ return n % 2 == 0; }</li>
+          </ul>
+          <div class="code-wrap"><pre><code>std::vector&lt;int&gt; v = {5, 2, 8};
+std::sort(v.begin(), v.end());
+v.push_back(1);</code></pre></div>
+          <p class="example-link"><a href="https://github.com/CEOPROFILEOFFICIAL/c_language/tree/main/cpp-guide/examples/15-stl">▶ Runnable examples for this chapter on GitHub</a></p>
+        </div>
+      </section>
+      <section class="chapter" style="--i:15" data-title="file handling">
+        <h2 class="chapter-head">
+          <button class="chapter-toggle" type="button" aria-expanded="true" aria-controls="panel-16" id="btn-16">
+            <span class="chapter-num">16</span>
+            <span class="chapter-title">File Handling</span>
+            <span class="chevron" aria-hidden="true"></span>
+          </button>
+        </h2>
+        <div class="chapter-panel" id="panel-16" role="region" aria-labelledby="btn-16">
+          <p class="summary">Save data to files so it survives after the program ends.</p>
+          <ul class="key-points">
+            <li>ofstream writes, ifstream reads — both from &lt;fstream&gt;</li>
+            <li>Always check the file opened: if (!out) { ... }</li>
+            <li>std::getline reads whole lines; &gt;&gt; reads word by word</li>
+          </ul>
+          <div class="code-wrap"><pre><code>std::ofstream out(&quot;data.txt&quot;);
+out &lt;&lt; &quot;Name: Ahmad\n&quot;;
+out.close();</code></pre></div>
+          <p class="example-link"><a href="https://github.com/CEOPROFILEOFFICIAL/c_language/tree/main/cpp-guide/examples/16-file-handling">▶ Runnable examples for this chapter on GitHub</a></p>
+        </div>
+      </section>
+      <section class="chapter" style="--i:16" data-title="exception handling">
+        <h2 class="chapter-head">
+          <button class="chapter-toggle" type="button" aria-expanded="true" aria-controls="panel-17" id="btn-17">
+            <span class="chapter-num">17</span>
+            <span class="chapter-title">Exception Handling</span>
+            <span class="chevron" aria-hidden="true"></span>
+          </button>
+        </h2>
+        <div class="chapter-panel" id="panel-17" role="region" aria-labelledby="btn-17">
+          <p class="summary">Handle errors gracefully instead of crashing.</p>
+          <ul class="key-points">
+            <li>try = risky code, throw = raise, catch = handle</li>
+            <li>Catch by const&amp;, specific types first, std::exception last</li>
+            <li>For exceptional problems, not normal control flow</li>
+          </ul>
+          <div class="code-wrap"><pre><code>try {
+    double r = divide(10, 0);
+} catch (const std::exception&amp; e) {
+    std::cout &lt;&lt; e.what();
+}</code></pre></div>
+          <p class="example-link"><a href="https://github.com/CEOPROFILEOFFICIAL/c_language/tree/main/cpp-guide/examples/17-exceptions">▶ Runnable examples for this chapter on GitHub</a></p>
+        </div>
+      </section>
+      <section class="chapter" style="--i:17" data-title="memory management &amp; smart pointers">
+        <h2 class="chapter-head">
+          <button class="chapter-toggle" type="button" aria-expanded="true" aria-controls="panel-18" id="btn-18">
+            <span class="chapter-num">18</span>
+            <span class="chapter-title">Memory Management &amp; Smart Pointers</span>
+            <span class="chevron" aria-hidden="true"></span>
+          </button>
+        </h2>
+        <div class="chapter-panel" id="panel-18" role="region" aria-labelledby="btn-18">
+          <p class="summary">Stack is automatic; heap (new) is manual — smart pointers automate it.</p>
+          <ul class="key-points">
+            <li>Every new needs one delete; new[] needs delete[]</li>
+            <li>unique_ptr = one owner (default); shared_ptr = counted owners</li>
+            <li>Prefer std::make_unique / std::make_shared over raw new</li>
+            <li>Forgetting delete = memory leak</li>
+          </ul>
+          <div class="code-wrap"><pre><code>auto s = std::make_unique&lt;Student&gt;(&quot;Ahmad&quot;);
+std::cout &lt;&lt; s-&gt;name;
+// deleted automatically</code></pre></div>
+          <p class="example-link"><a href="https://github.com/CEOPROFILEOFFICIAL/c_language/tree/main/cpp-guide/examples/18-memory">▶ Runnable examples for this chapter on GitHub</a></p>
+        </div>
+      </section>
+      <section class="chapter" style="--i:18" data-title="interview &amp; exam topics">
+        <h2 class="chapter-head">
+          <button class="chapter-toggle" type="button" aria-expanded="true" aria-controls="panel-19" id="btn-19">
+            <span class="chapter-num">19</span>
+            <span class="chapter-title">Interview &amp; Exam Topics</span>
+            <span class="chevron" aria-hidden="true"></span>
+          </button>
+        </h2>
+        <div class="chapter-panel" id="panel-19" role="region" aria-labelledby="btn-19">
+          <p class="summary">const, static, pass-by-value vs reference, Big-O, common mistakes.</p>
+          <ul class="key-points">
+            <li>static local keeps its value between calls</li>
+            <li>Value = copy, reference = original, pointer = original via address</li>
+            <li>Big-O: O(1) constant, O(n) linear, O(n²) nested loops</li>
+            <li>Checklist: semicolons, == vs =, indexes from 0, base case first</li>
+          </ul>
+          <div class="code-wrap"><pre><code>void byValue(int x);      // copy
+void byReference(int&amp; x); // original</code></pre></div>
+          <p class="example-link"><a href="https://github.com/CEOPROFILEOFFICIAL/c_language/tree/main/cpp-guide/examples/19-interview">▶ Runnable examples for this chapter on GitHub</a></p>
+        </div>
+      </section>
+  <p id="no-results" class="no-results" hidden>No chapter matches your search. Try “loops”, “OOP” or “STL”.</p>
+</main>
+
+<footer class="footer">
+  <p>📓 Original notes by <strong>Chaudhary Muhammad Ahmad</strong> · Examples compile with <code>g++ -std=c++17 -Wall -Wextra</code></p>
+  <p><a href="https://github.com/CEOPROFILEOFFICIAL/c_language/tree/main/cpp-guide">GitHub: cpp-guide in CEOPROFILEOFFICIAL/c_language</a> · <a href="https://github.com/CEOPROFILEOFFICIAL/c_language/tree/main/cpp-guide/notes">Full written notes</a> · <a href="https://github.com/CEOPROFILEOFFICIAL/c_language/tree/main/cpp-guide/exercises">Exercises with solutions</a></p>
+</footer>
+
+<div id="toasts" class="toasts" aria-live="polite" aria-atomic="false"></div>
+<script src="app.js" defer></script>
+</body>
+</html>
